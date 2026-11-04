@@ -11,7 +11,11 @@
 <body>
   <header>
     <h1>Wordle Helper</h1>
-    <p class="tagline">Type your guess, tap each tile to match the colors you got, then press ✓.</p>
+    <div class="modes" role="group" aria-label="Mode">
+      <button id="mode-solve" type="button" class="mode" aria-pressed="true">Solve</button>
+      <button id="mode-play" type="button" class="mode" aria-pressed="false">Play</button>
+    </div>
+    <p id="tagline" class="tagline"></p>
   </header>
 
   <main>
@@ -22,14 +26,32 @@
       <div class="actions">
         <button id="undo" type="button" class="secondary">Undo last row</button>
         <button id="reset" type="button" class="secondary">Start over</button>
+        <button id="hint" type="button" class="secondary" hidden>Hint</button>
+        <button id="give-up" type="button" class="secondary" hidden>Give up</button>
       </div>
     </section>
 
-    <section class="results" aria-labelledby="results-heading">
+    <section id="solver-panel" class="results" aria-labelledby="results-heading">
       <h2 id="results-heading">Possible words</h2>
       <p id="summary" class="summary">Loading word list…</p>
       <ol id="suggestions" class="suggestions"></ol>
       <p class="legend"><span class="badge">likely</span> = on the list of known Wordle answers. Tap a word to try it.</p>
+    </section>
+
+    <section id="game-panel" class="results" aria-labelledby="game-heading" hidden>
+      <h2 id="game-heading">Play</h2>
+      <div class="modes pools" role="group" aria-label="Pick answers from">
+        <button id="pool-official" type="button" class="mode" aria-pressed="true">Official</button>
+        <button id="pool-obscure" type="button" class="mode" aria-pressed="false">Obscure</button>
+      </div>
+      <p id="pool-note" class="legend"></p>
+      <p id="game-summary" class="summary"></p>
+      <ol id="recap" class="recap"></ol>
+      <div id="end-actions" class="actions" hidden>
+        <button id="to-solver" type="button" class="secondary">Open in solver</button>
+        <button id="copy-link" type="button" class="secondary">Copy link</button>
+        <button id="new-game" type="button" class="secondary">New game</button>
+      </div>
     </section>
   </main>
 </body>

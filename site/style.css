@@ -31,6 +31,9 @@
 
 * { box-sizing: border-box; }
 
+/* Elements with their own display (flex, grid) would otherwise ignore `hidden`. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -56,6 +59,29 @@ h1 {
   color: var(--muted);
   font-size: 0.95rem;
 }
+
+/* ---- Mode and pool toggles ---- */
+
+.modes {
+  display: inline-flex;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.mode {
+  padding: 6px 18px;
+  border: 0;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.mode + .mode { border-left: 1px solid var(--border); }
+.mode[aria-pressed="true"] { background: var(--green); color: var(--on-color); }
+
+.pools { margin: 8px 0 0; }
+#pool-note { margin-bottom: 12px; }
 
 main {
   display: grid;
@@ -117,6 +143,7 @@ button:disabled { cursor: default; }
 .tile.c-g { background: var(--green); color: var(--on-color); }
 
 .row.active .tile.empty { border-color: var(--muted); }
+.tile.typed { border-color: var(--text); }
 
 button.tile { box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18); }
 button.tile:active { transform: scale(0.95); }
@@ -264,3 +291,37 @@ button.tile:active { transform: scale(0.95); }
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* ---- Game recap ---- */
+
+.recap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.recap li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mini-row {
+  display: flex;
+  gap: 3px;
+}
+
+.tile.mini {
+  --tile: 26px;
+  border-width: 0;
+  border-radius: 3px;
+}
+
+.recap-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#game-panel .actions { flex-wrap: wrap; }
