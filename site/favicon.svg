@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 2x2 tile grid: top row white, bottom row yellow + green -->
+  <rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="#ffffff" stroke="#74757a" stroke-width="1.5"/>
+  <rect x="17.5" y="1.5" width="13" height="13" rx="2" fill="#ffffff" stroke="#74757a" stroke-width="1.5"/>
+  <rect x="1" y="17" width="14" height="14" rx="2" fill="#c79a1f"/>
+  <rect x="17" y="17" width="14" height="14" rx="2" fill="#3b8c5a"/>
+</svg>
