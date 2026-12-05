@@ -14,6 +14,7 @@ No server code or database: everything runs in the browser from `site/`.
 | `scripts/build_words.js` | Turns the word lists into `site/words.json` |
 | `scripts/serve.js` | Tiny local web server for development |
 | `site/` | The website: this folder is what gets uploaded |
+| `site/.htaccess` | Apache settings: redirects HTTP and the old `wordlesolver.` address to https://wordlehelper.cateenterprises.com |
 | `site/solver.js` | Word logic (colors, filtering, scoring), no UI code |
 | `site/game.js` | Play-mode logic (checking guesses, hints, game links), no UI code |
 | `site/app.js` | The UI: grid, keyboard, results, mode switching |
@@ -52,7 +53,9 @@ When the game ends, it shows how many words were still possible after each guess
 
 ## Deploying
 
-Upload the contents of `site/` to the folder your subdomain points at.
+Upload the contents of `site/` to the folder your subdomain points at, including the hidden `.htaccess`.
+
+The app lives at **https://wordlehelper.cateenterprises.com/**. The `wordlesolver.` subdomain points at the same folder, and `.htaccess` redirects it, and any plain-HTTP request, to that address with the path and query string kept. (`npm start` ignores `.htaccess`; it only matters on Ionos.)
 
 ## Word list sources
 

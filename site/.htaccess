@@ -1,0 +1,17 @@
+# Apache settings for the Wordle Helper (Ionos shared hosting)
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Ionos needs this, or rewrites give a 500 error (learned on the job tracker)
+  RewriteBase /
+
+  # One address for the app: send plain HTTP, and any other host name that
+  # points at this folder (wordlesolver.cateenterprises.com), to
+  # https://wordlehelper.cateenterprises.com in a single redirect. The path and
+  # query string carry over, so shared game links (?play=...&w=...) keep working.
+  # The port check is Ionos's recommended way to spot HTTPS (HTTPS arrives on
+  # port 443), the same check cateenterprises.com and the job tracker use.
+  RewriteCond %{SERVER_PORT} !=443 [OR]
+  RewriteCond %{HTTP_HOST} !^wordlehelper\.cateenterprises\.com$ [NC]
+  RewriteRule ^(.*)$ https://wordlehelper.cateenterprises.com/$1 [R=301,L]
+</IfModule>
